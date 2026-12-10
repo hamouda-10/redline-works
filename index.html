@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0809">
+<title>Redline Works — استوديو إعلانات رياضة المحركات</title>
+<meta name="description" content="Redline Works، استوديو إعلانات رياضة المحركات في تورينو: أربعة عشر مشروعًا على حلزون ثلاثي الأبعاد، مع قسم كامل عن الفورمولا ١ ومحمد حمدي، أول مصري في فريق فيراري.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d01c35'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff3f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --bg:#0d0809; --fg:#f5f3f2; --soft:rgba(245,243,242,.74); --mute:rgba(245,243,242,.5);
+  --line:rgba(255,255,255,.12); --glass:rgba(34,28,29,.5); --glass-h:rgba(42,34,35,.82);
+  --shadow:0 18px 50px -18px rgba(0,0,0,.8);
+  --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.36,.64,1);
+  --gut:clamp(16px,3vw,40px); --brand:clamp(44px,6.6vw,96px);
+  --font-body:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --font-ruqaa:'Aref Ruqaa',serif;
+  --font-latin:'Anybody',system-ui,sans-serif;
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#f5f3f2; --fg:#151112; --soft:rgba(21,17,18,.74); --mute:rgba(21,17,18,.52);
+  --line:rgba(21,17,18,.12); --glass:rgba(255,255,255,.5); --glass-h:rgba(255,255,255,.82);
+  --shadow:0 18px 50px -18px rgba(40,18,20,.35);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased;color:var(--fg)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- hero shell ---------- */
+.vx{position:relative;overflow:clip;height:calc(100svh + (var(--n) - 1) * 46svh)}
+.pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:clip;background:var(--bg);color:var(--fg)}
+.stage{position:absolute;inset:0;cursor:grab;touch-action:pan-y;z-index:1}
+.stage:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--fg);border-radius:22px;outline-offset:0}
+.stage:focus-visible::after{content:"";position:absolute;inset:10px;border:2px solid var(--fg);border-radius:22px;pointer-events:none}
+.stage canvas{display:block;width:100%;height:100%}
+.stage.is-hover{cursor:pointer}
+.stage.is-drag{cursor:grabbing}
+
+/* ---------- top bar ---------- */
+.topbar{position:absolute;inset-inline:0;top:0;padding:22px var(--gut);display:grid;grid-template-columns:1fr auto;align-items:start;pointer-events:none;z-index:3}
+.topbar > *{pointer-events:auto}
+.wordmark{font-family:var(--font-latin);font-weight:820;font-stretch:72%;font-size:clamp(28px,2.6vw,38px);line-height:1;letter-spacing:-.035em;direction:ltr;display:inline-block}
+.tagline{font-size:13px;color:var(--mute);margin-top:6px}
+.nav{grid-column:2;grid-row:1 / span 2;display:flex;gap:6px;justify-content:flex-end;align-items:flex-start}
+.pill{height:38px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);font-size:14px;font-weight:560;display:inline-flex;align-items:center;gap:6px;transition:background .18s var(--ease),transform .18s var(--ease)}
+.pill:hover,.pill[aria-expanded="true"]{background:var(--glass-h)}
+.pill:active{transform:scale(.95)}
+.pill .sup{font-size:10px;color:var(--mute);font-variant-numeric:tabular-nums;font-family:var(--font-latin);transform:translateY(-4px)}
+.theme-btn{width:38px;height:38px;padding:0;border-radius:999px;justify-content:center;position:relative}
+.theme-btn svg{position:absolute;inset:0;margin:auto;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--spring),opacity .25s var(--ease)}
+.theme-btn .sun{transform:rotate(0) scale(1);opacity:1}
+.theme-btn .moon{transform:rotate(0) scale(1);opacity:1}
+[data-theme="dark"] .theme-btn .sun{transform:rotate(90deg) scale(.5);opacity:0}
+[data-theme="light"] .theme-btn .moon{transform:rotate(-70deg) scale(.5);opacity:0}
+
+/* contact popover */
+.contact{position:absolute;top:64px;inset-inline-end:var(--gut);width:min(320px,calc(100vw - 32px));padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--glass-h);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--shadow);transform-origin:calc(100% - 40px) 0;opacity:0;transform:translateY(-4px) scale(.94);pointer-events:none;transition:opacity .18s var(--ease),transform .22s var(--ease);z-index:5;text-align:start}
+[dir="rtl"] .contact{transform-origin:calc(0% + 40px) 0}
+.contact.open{opacity:1;transform:none;pointer-events:auto}
+.contact > *{opacity:0;transform:translateY(6px);transition:opacity .2s var(--ease),transform .3s var(--ease)}
+.contact.open > *{opacity:1;transform:none}
+.contact.open > :nth-child(2){transition-delay:.04s}
+.contact.open > :nth-child(4){transition-delay:.08s}
+.contact p{margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--soft)}
+.copy-btn{width:100%;height:44px;border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:560;direction:ltr;background:transparent;transition:background .18s var(--ease)}
+.copy-btn:hover{background:var(--glass)}
+.copy-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.copy-btn .check{stroke-dasharray:18;stroke-dashoffset:18;transition:stroke-dashoffset .35s .05s var(--ease)}
+.copy-btn.copied .icon-copy{opacity:0;transition:opacity .15s}
+.copy-btn.copied .check{stroke-dashoffset:0}
+.copy-btn .icon-copy{transition:opacity .15s}
+.social{display:flex;gap:16px;margin-top:14px;font-size:13px;color:var(--mute);direction:ltr}
+.social a:hover{color:var(--fg)}
+
+/* ---------- caption ---------- */
+.caption{position:absolute;inset-inline-start:var(--gut);bottom:clamp(22px,4.5vh,44px);width:min(680px,62vw);pointer-events:none;z-index:2;text-align:start}
+.caption > *{animation:vx-in 1s var(--ease) .35s backwards}
+.counter{direction:ltr;justify-content:flex-end;display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:14px;font-family:var(--font-latin)}
+.counter .roll{height:1.3em;overflow:hidden;display:inline-block;line-height:1.3}
+.counter .strip{display:flex;flex-direction:column;transition:transform .55s var(--ease)}
+.counter .strip span{height:1.3em;line-height:1.3}
+.counter .of{color:var(--mute);font-weight:500}
+.meta-stack{position:relative;height:22px}
+.meta-stack .m{position:absolute;inset-inline-start:0;top:0;font-size:15px;font-weight:460;color:var(--soft);white-space:nowrap;opacity:0;transform:translateY(42%);transition:opacity .3s var(--ease),transform .6s var(--ease)}
+.meta-stack .m.before{transform:translateY(-42%)}
+.meta-stack .m.cur{opacity:1;transform:none;transition-delay:.06s}
+.hint{margin-top:12px;font-size:13px;color:var(--fg);transition:opacity .5s var(--ease)}
+.hint.gone{opacity:0}
+.titles{margin-top:clamp(22px,4.6vh,46px);height:calc(var(--brand) * 1.02);position:relative}
+.titles h2{position:absolute;inset-inline-start:0;top:0;margin:0;display:flex;align-items:center;gap:.2em;font-family:var(--font-latin);font-weight:780;font-stretch:72%;font-size:var(--brand);line-height:.98;letter-spacing:-.04em;white-space:nowrap;opacity:0;transform:translateY(42%);text-shadow:0 2px 30px color-mix(in srgb,var(--bg) 70%,transparent);transition:opacity .3s var(--ease),transform .6s var(--ease)}
+.titles h2.before{transform:translateY(-42%)}
+.titles h2.cur{opacity:1;transform:none;transition-delay:.06s}
+.titles .dot{width:.26em;height:.26em;border-radius:50%;flex:0 0 auto;display:inline-block}
+
+/* ---------- meter ---------- */
+.meter{position:absolute;inset-inline-end:calc(var(--gut) - 6px);top:50%;transform:translateY(-50%);display:flex;gap:8px;align-items:center;z-index:2;opacity:0;animation:meter-in 1s var(--ease) .45s forwards}
+@keyframes meter-in{from{opacity:0;transform:translateY(calc(-50% + 12px))}to{opacity:1;transform:translateY(-50%)}}
+.ticks{display:flex;flex-direction:column}
+.tick{width:26px;height:30px;position:relative;display:block}
+.tick i{position:absolute;inset-inline-end:6px;top:7px;width:2px;height:17px;border-radius:2px;background:var(--fg);opacity:.25;transition:transform .3s var(--spring),opacity .3s var(--spring),background .3s}
+.tick:hover i{transform:scaleX(1.6);opacity:.6}
+.tick.cur i{transform:scaleX(1.6);opacity:1;background:var(--accent,var(--fg))}
+.tick .tip{position:absolute;inset-inline-end:34px;top:50%;transform:translateY(-50%) translateX(4px);background:var(--fg);color:var(--bg);font-family:var(--font-latin);font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s var(--ease),transform .15s var(--ease);white-space:nowrap;direction:ltr}
+.tick:hover .tip{opacity:1;transform:translateY(-50%)}
+.bar{width:1px;height:calc(14 * 30px);background:var(--line);position:relative;border-radius:1px}
+.bar i{position:absolute;inset-inline:0;top:0;height:100%;background:var(--fg);transform-origin:top;transform:scaleY(0)}
+
+/* ---------- follow pill ---------- */
+.follow{position:fixed;inset:0 auto auto 0;pointer-events:none;display:inline-flex;align-items:center;gap:7px;background:var(--fg);color:var(--bg);font-size:13px;font-weight:620;padding:8px 13px 8px 10px;border-radius:999px;box-shadow:var(--shadow);opacity:0;transform:scale(.6);transition:opacity .16s var(--ease),transform .24s var(--spring);z-index:6;white-space:nowrap;will-change:transform}
+.follow.show{opacity:1;transform:scale(1)}
+.follow .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.follow .view{font-weight:480;opacity:.55;font-size:12px}
+
+/* ---------- case layer ---------- */
+.case{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0}
+.case.open{pointer-events:auto;opacity:1}
+.case .slot{position:absolute;inset-inline-start:clamp(16px,4vw,72px);inset-inline-end:calc(min(420px,max(34vw,300px)) + var(--gut) + clamp(24px,4vw,72px));top:104px;bottom:80px;pointer-events:none}
+.case .panel{position:absolute;inset-inline-end:var(--gut);top:104px;bottom:80px;width:min(420px,max(34vw,300px));display:flex;flex-direction:column;justify-content:center;gap:0;pointer-events:auto;text-align:start;overflow:auto;scrollbar-width:none}
+.case .panel::-webkit-scrollbar{display:none}
+.case .panel > *{opacity:0;transform:translateY(16px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.case.open .panel > *{opacity:1;transform:none}
+.case.open .panel > :nth-child(1){transition-delay:.42s}
+.case.open .panel > :nth-child(2){transition-delay:.475s}
+.case.open .panel > :nth-child(3){transition-delay:.53s}
+.case.open .panel > :nth-child(4){transition-delay:.585s}
+.case.open .panel > :nth-child(5){transition-delay:.64s}
+.case.open .panel > :nth-child(6){transition-delay:.695s}
+.case.open .panel > :nth-child(7){transition-delay:.75s}
+.case .eyebrow{font-size:13px;font-weight:560;color:var(--mute);display:flex;align-items:center;gap:8px;font-family:var(--font-latin)}
+.case .eyebrow .dot{width:8px;height:8px;border-radius:50%}
+.case h3{margin:14px 0 4px;font-family:var(--font-latin);font-weight:780;font-stretch:72%;font-size:clamp(42px,4.8vw,76px);line-height:.96;letter-spacing:-.04em;direction:ltr;text-align:start}
+.case .sub{margin:10px 0 0;font-family:var(--font-ruqaa);font-weight:700;font-size:20px;line-height:1.5}
+.case .body{margin:18px 0 0;font-size:15px;line-height:1.55;color:var(--soft);max-width:40ch}
+.case .stats{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.case .stats b{display:block;font-family:var(--font-latin);font-size:36px;font-weight:720;font-stretch:80%;font-variant-numeric:tabular-nums;line-height:1.1}
+.case .stats span{font-size:13px;color:var(--mute)}
+.case dl{margin:22px 0 0;display:grid;gap:0}
+.case dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.case dl dt{color:var(--mute)}
+.case dl dd{margin:0;font-weight:540}
+.case .actions{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.solid{height:46px;padding:0 20px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:620;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:transform .18s var(--spring)}
+.solid span.ar{display:inline-block;transition:transform .25s var(--spring)}
+.solid:hover span.ar{transform:translate(2px,-2px)}
+.round{width:46px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);display:inline-flex;align-items:center;justify-content:center}
+.round:hover{background:var(--glass-h)}
+.round svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.close{position:absolute;top:18px;inset-inline-end:var(--gut);width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.8) rotate(-45deg);transition:opacity .35s var(--spring),transform .35s var(--spring);z-index:5}
+.case.open .close{opacity:1;transform:none;transition-delay:.3s}
+.close svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round}
+.pin.case-open .topbar{opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.pin.case-open .caption{opacity:0;transform:translateY(8px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.pin.case-open .meter{opacity:0;transform:translate(8px,-50%);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.topbar,.caption,.meter{transition:opacity .3s var(--ease),transform .3s var(--ease)}
+
+/* ---------- index list ---------- */
+.index{position:absolute;inset-inline-start:var(--gut);top:96px;bottom:clamp(22px,4.5vh,44px);width:min(480px,calc(100% - 2 * var(--gut)));z-index:4;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;opacity:0}
+.index.open{pointer-events:auto;opacity:1}
+.index .list{padding:10px 22px;border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:var(--shadow);overflow:auto;transform-origin:bottom left;transform:translateY(10px) scale(.97);opacity:0;transition:opacity .2s var(--ease),transform .35s var(--ease);max-height:100%}
+[dir="rtl"] .index .list{transform-origin:bottom right}
+.index.open .list{transform:none;opacity:1}
+.index .row{display:grid;grid-template-columns:24px 9px auto 1fr auto;gap:12px;align-items:center;width:100%;padding:11px 0;font-size:16px;color:var(--mute);border-bottom:1px solid var(--line);text-align:start;opacity:0;transform:translateY(8px);transition:opacity .3s var(--ease),transform .3s var(--ease),color .2s}
+.index .row:last-child{border-bottom:0}
+.index.open .row{opacity:1;transform:none}
+.index .row:hover,.index .row:focus-visible,.index .row.cur{color:var(--fg)}
+.index .num{font-family:var(--font-latin);font-size:12px;font-variant-numeric:tabular-nums}
+.index .row .dot{width:9px;height:9px;border-radius:50%;transition:transform .3s var(--spring)}
+.index .row:hover .dot,.index .row.cur .dot{transform:scale(1.35)}
+.index .brand{font-family:var(--font-latin);font-weight:680;font-stretch:86%;transition:transform .3s var(--ease);direction:ltr;text-align:start}
+.index .row:hover .brand{transform:translateX(4px)}
+.index .ttl{font-size:14px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.index .yr{font-family:var(--font-latin);font-size:12px}
+.pin.index-open .caption{opacity:0}
+
+/* ---------- animations ---------- */
+@keyframes vx-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.topbar > *{animation:vx-in .9s var(--ease) backwards}
+.topbar .tagline{animation-delay:.08s}
+.topbar .nav{animation-delay:.16s}
+
+/* ---------- responsive ---------- */
+@media (max-width:760px){
+  :root{--brand:clamp(38px,11.5vw,56px)}
+  .topbar{padding-top:18px}
+  .wordmark{font-size:24px}
+  .tagline{font-size:12px;white-space:nowrap;grid-column:1 / -1;margin-top:8px}
+  .nav{grid-column:1 / -1;grid-row:3;justify-content:flex-start;margin-top:10px}
+  .pill{height:36px;font-size:13px}
+  .caption{width:calc(100% - 2 * var(--gut));bottom:46px}
+  .counter{font-size:13px;gap:6px;margin-bottom:10px}
+  .meta-stack{height:40px}
+  .meta-stack .m{white-space:normal;font-size:14px;line-height:1.4}
+  .hint{display:none}
+  .titles{margin-top:10px}
+  .meter{inset-inline:var(--gut);inset-inline-end:var(--gut);top:auto;bottom:22px;transform:none;display:block;opacity:0;animation:none}
+  .meter.show{opacity:1;transition:opacity .6s var(--ease)}
+  .ticks{display:none}
+  .bar{width:100%;height:1px}
+  .bar i{inset-inline:0;top:0;width:100%;height:1px;transform:scaleX(0);transform-origin:right}
+  .case .slot{inset-inline:var(--gut);top:88px;height:calc((100vw - 2 * var(--gut)) / 1.6);bottom:auto}
+  .case .panel{inset-inline:var(--gut);top:calc(88px + (100vw - 2 * var(--gut)) / 1.6 + 12px);bottom:0;width:auto;justify-content:flex-start;padding:8px 0 32px}
+  .case h3{font-size:44px}
+  .case .sub{font-size:17px}
+  .case .body{font-size:14px}
+  .case .stats b{font-size:30px}
+  .close{top:16px}
+  .index{top:80px;padding:6px 16px}
+  .index .list{padding:6px 16px}
+  .index .row{grid-template-columns:22px 9px auto 1fr}
+  .index .ttl{display:none}
+  .contact{top:auto;bottom:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0ms !important;transition-duration:.001ms !important;transition-delay:0ms !important}
+}
+
+/* ---------- formula one section ---------- */
+.f1{background:var(--bg);color:var(--fg);padding:clamp(56px,9vh,120px) var(--gut) clamp(40px,7vh,80px);border-top:1px solid var(--line);position:relative;overflow:clip}
+.f1-wrap{max-width:1180px;margin:0 auto}
+.f1 .eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:560;color:var(--mute);font-family:var(--font-latin);letter-spacing:.02em}
+.f1 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#d01c35}
+.f1 h2{font-family:var(--font-ruqaa);font-weight:700;font-size:clamp(38px,6vw,76px);line-height:1.15;margin:14px 0 0;letter-spacing:0}
+.f1 .lede{margin:18px 0 0;max-width:62ch;font-size:clamp(15px,1.5vw,18px);line-height:1.75;color:var(--soft)}
+.season{margin-top:clamp(28px,4vh,48px);display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.season div{background:var(--bg);padding:18px 20px}
+.season b{display:block;font-family:var(--font-ruqaa);font-weight:700;font-size:clamp(22px,2.6vw,32px);line-height:1.3}
+.season span{display:block;margin-top:6px;font-size:13px;color:var(--mute);line-height:1.5}
+.block{margin-top:clamp(44px,7vh,80px)}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.block-head h3{font-family:var(--font-ruqaa);font-weight:700;font-size:clamp(26px,3.4vw,42px);margin:0;line-height:1.3}
+.block-head p{margin:0;font-size:13px;color:var(--mute);max-width:52ch;line-height:1.6}
+.cars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.cars figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:#111;border:1px solid var(--line)}
+.cars img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.cars figcaption{position:absolute;inset-inline:0;bottom:0;padding:16px 18px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#f5f3f2;font-size:13px;line-height:1.55}
+.cars figcaption b{display:block;font-family:var(--font-ruqaa);font-weight:700;font-size:20px;margin-bottom:2px}
+.drivers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.driver{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--fg) 3%,var(--bg));display:flex;flex-direction:column}
+.driver img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(1.02)}
+.driver .txt{padding:12px 14px 16px}
+.driver .nm{font-family:var(--font-ruqaa);font-weight:700;font-size:20px;line-height:1.35}
+.driver .en{font-family:var(--font-latin);font-size:11px;letter-spacing:.04em;color:var(--mute);direction:ltr;text-align:start;margin-top:2px}
+.driver .tm{margin-top:8px;font-size:13px;color:var(--soft);line-height:1.5}
+.driver .tag{display:inline-block;margin-top:8px;font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.legends{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.legend{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--fg) 3%,var(--bg))}
+.legend img{display:block;width:100%;aspect-ratio:16/11;object-fit:cover}
+.legend .txt{padding:14px 16px 18px}
+.legend .nm{font-family:var(--font-ruqaa);font-weight:700;font-size:21px;line-height:1.35}
+.legend .car{font-size:13px;color:var(--mute);margin-top:4px}
+.legend p{margin:10px 0 0;font-size:13px;line-height:1.65;color:var(--soft)}
+.hamdy{margin-top:clamp(44px,7vh,80px);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;background:linear-gradient(180deg,color-mix(in srgb,#d01c35 8%,var(--bg)),var(--bg))}
+.hamdy figure{margin:0;position:relative;min-height:320px}
+.hamdy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hamdy .body{padding:clamp(20px,3.4vw,40px)}
+.hamdy .kicker{font-size:12px;font-weight:600;color:#d01c35;letter-spacing:.06em}
+.hamdy h3{font-family:var(--font-ruqaa);font-weight:700;font-size:clamp(28px,3.6vw,44px);margin:10px 0 0;line-height:1.3}
+.hamdy .role{font-family:var(--font-latin);font-size:12px;color:var(--mute);direction:ltr;text-align:start;margin-top:6px}
+.hamdy p{margin:14px 0 0;font-size:14.5px;line-height:1.8;color:var(--soft)}
+.hamdy .facts{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.hamdy .facts li{font-size:13px;line-height:1.5;border-top:1px solid var(--line);padding-top:8px}
+.hamdy .facts b{display:block;font-family:var(--font-latin);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.hamdy .note{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.7;color:var(--fg);background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.sources{margin-top:clamp(32px,5vh,56px);border-top:1px solid var(--line);padding-top:18px}
+.sources h4{font-family:var(--font-ruqaa);font-weight:700;font-size:18px;margin:0 0 10px}
+.sources ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:12.5px;line-height:1.6;color:var(--mute)}
+.sources a{border-bottom:1px solid var(--line)}
+.sources a:hover{color:var(--fg)}
+footer{padding:26px var(--gut) 40px;border-top:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .brandline{font-family:var(--font-latin);font-weight:700;font-stretch:72%;color:var(--fg);font-size:16px;direction:ltr}
+@media (max-width:1000px){
+  .season{grid-template-columns:1fr 1fr}
+  .drivers{grid-template-columns:1fr 1fr}
+  .legends{grid-template-columns:1fr}
+  .hamdy{grid-template-columns:1fr}
+  .hamdy figure{min-height:240px}
+}
+@media (max-width:760px){
+  .cars{grid-template-columns:1fr}
+  .drivers{grid-template-columns:1fr 1fr;gap:10px}
+  .driver .nm{font-size:17px}
+  .season{grid-template-columns:1fr 1fr}
+  .hamdy .facts{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main class="vx" data-theme="dark" style="--n:14" id="vx">
+  <div class="pin" id="pin">
+    <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="١٤ حملة. مرّر أو استخدم مفاتيح الأسهم للتنقل، واضغط Enter لفتح الحملة الأمامية."></div>
+
+    <header class="topbar">
+      <div>
+        <a class="wordmark" href="#vx" aria-label="Redline Works">Redline Works</a>
+        <div class="tagline">استوديو إعلانات رياضة المحركات، تورينو</div>
+      </div>
+      <nav class="nav" aria-label="التنقل">
+        <button class="pill theme-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="true">
+          <svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.4v2.1M10 16.5v2.1M1.4 10h2.1M16.5 10h2.1M4 4l1.5 1.5M14.5 14.5L16 16M16 4l-1.5 1.5M5.5 14.5L4 16"/></svg>
+          <svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.6 12.4A6.2 6.2 0 0 1 7.6 4.4a6.2 6.2 0 1 0 8 8Z"/></svg>
+        </button>
+        <button class="pill" id="indexBtn" type="button" aria-expanded="false" aria-controls="indexLayer">الفهرس <span class="sup">14</span></button>
+        <button class="pill" id="contactBtn" type="button" aria-expanded="false" aria-controls="contact">تواصل</button>
+      </nav>
+    </header>
+
+    <div class="contact" id="contact" role="dialog" aria-label="تواصل">
+      <p>نصنع حملات سباق يتوقف الناس لمشاهدتها. أربعة عشر مشروعًا، خمسة مواسم، وقاعدة واحدة: لو بدا بطيئًا، صوّره من جديد.</p>
+      <button class="copy-btn" id="copyBtn" type="button" aria-describedby="copyStatus">
+        <span id="mailText">hello@redlineworks.studio</span>
+        <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15"/></svg>
+        <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </button>
+      <p class="sr" id="copyStatus" role="status" aria-live="polite"></p>
+      <div class="social"><a href="#" rel="noopener">Instagram</a><a href="#" rel="noopener">LinkedIn</a><a href="#" rel="noopener">Vimeo</a></div>
+    </div>
+
+    <div class="caption" id="caption">
+      <div class="counter"><span class="roll"><span class="strip" id="counterStrip"></span></span><span class="of">/ 14</span></div>
+      <div class="meta-stack" id="metaStack"></div>
+      <p class="hint" id="hint">مرّر للتنقل · اضغط على بطاقة لفتحها</p>
+      <div class="titles" id="titleStack"></div>
+    </div>
+
+    <div class="meter" id="meter">
+      <div class="ticks" id="ticks"></div>
+      <div class="bar"><i id="meterFill"></i></div>
+    </div>
+
+    <div class="follow" id="follow" aria-hidden="true"><span class="dot" id="followDot"></span><span id="followName"></span><span class="view">عرض</span></div>
+
+    <div class="case" id="caseLayer" role="dialog" aria-modal="true" aria-label="دراسة الحالة" aria-hidden="true">
+      <div class="slot" id="caseSlot"></div>
+      <div class="panel" id="casePanel">
+        <div class="eyebrow"><span class="dot" id="caseDot"></span><span id="caseEyebrow"></span></div>
+        <h3 id="caseBrand"></h3>
+        <p class="sub" id="caseTitle"></p>
+        <p class="body" id="caseBody"></p>
+        <div class="stats" id="caseStats"></div>
+        <dl id="caseMeta"></dl>
+        <div class="actions">
+          <a class="solid" id="caseLink" href="#formula-one">دراسة الحالة الكاملة <span class="ar">↗</span></a>
+          <button class="round" id="casePrev" type="button" aria-label="الحملة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="round" id="caseNext" type="button" aria-label="الحملة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <button class="close" id="caseClose" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    <div class="index" id="indexLayer" role="dialog" aria-label="فهرس الحملات" aria-hidden="true">
+      <div class="list" id="indexList"></div>
+    </div>
+  </div>
+</main>
+
+<section class="f1" id="formula-one" aria-labelledby="f1-title">
+  <div class="f1-wrap">
+    <div class="eyebrow"><span class="dot"></span>الفورمولا ١ · موسم ٢٠٢٦</div>
+    <h2 id="f1-title">ساحة السباق</h2>
+    <p class="lede">قسم منفصل عن الحملات، مبني على مصادر حقيقية: السيارات التي نزلت الحلبات في ٢٠٢٦، أبرز السائقين الذين صنعوا الموسم، وأسماء تاريخية بسياراتها، ومحمد حمدي — أول مصري ينضم إلى فريق فيراري، في فيراري تشالنج أوروبا. كل صورة هنا من ويكيميديا كومنز برخصة حرة، ومصدرها مسجّل في المستودع.</p>
+
+    <div class="season">
+      <div><b>كيمي أنتونيللي</b><span>بطل العالم ٢٠٢٦ مع مرسيدس، وأصغر بطل في تاريخ البطولة، وأول إيطالي يحقق اللقب منذ ألبرتو أسكاري ١٩٥٣</span></div>
+      <div><b>مرسيدس</b><span>بطولة الصانعين التاسعة، حُسمت في جائزة ساو باولو</span></div>
+      <div><b>٢٣ جولة</b><span>موسم ٢٠٢٦ بين مارس وديسمبر، بلوائح محركات وأيروديناميك جديدة</span></div>
+      <div><b>١١ فريقًا</b><span>كاديلاك تنضم للمرة الأولى، وأودي تدخل كمصنّع، وهوندا مع أستون مارتن</span></div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3>سيارات الموسم</h3>
+        <p>الفيراري SF-26 والمرسيدس W17، سيارتا المصنعَين اللذين أنهيا الموسم في المركزين الثاني والأول على الترتيب.</p>
+      </div>
+      <div class="cars">
+        <figure>
+          <img src="f1/car-ferrari.jpg" alt="سيارة فيراري SF-26 في حلبة ٢٠٢٦" loading="lazy" width="1400" height="660">
+          <figcaption><b>فيراري SF-26</b>سيارة فيراري في موسم ٢٠٢٦ بلوائح المحركات والأيروديناميك الجديدة. صورة: Yu Chu Chin / ويكيميديا كومنز، CC BY-SA 4.0</figcaption>
+        </figure>
+        <figure>
+          <img src="f1/car-mercedes.jpg" alt="سيارة مرسيدس W17 في جائزة الصين ٢٠٢٦" loading="lazy" width="1400" height="788">
+          <figcaption><b>مرسيدس-إيه إم جي W17</b>سيارة مرسيدس التي فازت ببطولة الصانعين ٢٠٢٦. صورة: Yu Chu Chin / ويكيميديا كومنز، CC BY-SA 4.0</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3>أبرز السائقين في ٢٠٢٦</h3>
+        <p>ثمانية أسماء صنعت الموسم، مع الفريق الذي يقوده كل منهم.</p>
+      </div>
+      <div class="drivers">
+        <article class="driver">
+          <img src="f1/antonelli.jpg" alt="كيمي أنتونيللي بسيارة مرسيدس في جائزة البحرين ٢٠٢٦" loading="lazy" width="1400" height="787">
+          <div class="txt"><div class="nm">كيمي أنتونيللي</div><div class="en">Kimi Antonelli</div><div class="tm">مرسيدس · بطل العالم ٢٠٢٦</div><span class="tag">أصغر بطل في التاريخ</span></div>
+        </article>
+        <article class="driver">
+          <img src="f1/verstappen.jpg" alt="ماكس فيرشتابن بسيارة ريد بُل في جائزة الصين ٢٠٢٦" loading="lazy" width="1400" height="788">
+          <div class="txt"><div class="nm">ماكس فيرشتابن</div><div class="en">Max Verstappen</div><div class="tm">ريد بُل ريسينغ · وصيف ٢٠٢٦</div><span class="tag">بطل أربع مرات</span></div>
+        </article>
+        <article class="driver">
+          <img src="f1/norris.jpg" alt="لاندو نوريس بسيارة ماكلارين في جائزة الصين ٢٠٢٦" loading="lazy" width="1400" height="788">
+          <div class="txt"><div class="nm">لاندو نوريس</div><div class="en">Lando Norris</div><div class="tm">ماكلارين · موسم ٢٠٢٦</div></div>
+        </article>
+        <article class="driver">
+          <img src="f1/piastri.jpg" alt="أوسكار بياستري بسيارة ماكلارين في جائزة البحرين ٢٠٢٦" loading="lazy" width="1400" height="787">
+          <div class="txt"><div class="nm">أوسكار بياستري</div><div class="en">Oscar Piastri</div><div class="tm">ماكلارين · موسم ٢٠٢٦</div></div>
+        </article>
+        <article class="driver">
+          <img src="f1/leclerc.jpg" alt="شارل لوكلير بسيارة فيراري في جائزة الصين ٢٠٢٦" loading="lazy" width="1400" height="788">
+          <div class="txt"><div class="nm">شارل لوكلير</div><div class="en">Charles Leclerc</div><div class="tm">فيراري · موسم ٢٠٢٦</div></div>
+        </article>
+        <article class="driver">
+          <img src="f1/hamilton.jpg" alt="لويس هاميلتون بسيارة فيراري في جائزة البحرين ٢٠٢٦" loading="lazy" width="1400" height="787">
+          <div class="txt"><div class="nm">لويس هاميلتون</div><div class="en">Lewis Hamilton</div><div class="tm">فيراري · موسم ٢٠٢٦</div><span class="tag">سبعة ألقاب عالم</span></div>
+        </article>
+        <article class="driver">
+          <img src="f1/russell.jpg" alt="جورج راسل بسيارة مرسيدس في جائزة إيطاليا ٢٠٢٦" loading="lazy" width="1400" height="933">
+          <div class="txt"><div class="nm">جورج راسل</div><div class="en">George Russell</div><div class="tm">مرسيدس · موسم ٢٠٢٦</div></div>
+        </article>
+        <article class="driver">
+          <img src="f1/alonso.jpg" alt="فرناندو ألونسو بسيارة أستون مارتن في جائزة الصين ٢٠٢٦" loading="lazy" width="1400" height="788">
+          <div class="txt"><div class="nm">فرناندو ألونسو</div><div class="en">Fernando Alonso</div><div class="tm">أستون مارتن · موسم ٢٠٢٦</div><span class="tag">بطل مرتين</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3>أساطير وسياراتها</h3>
+        <p>ثلاثة أسماء غيّرت البطولة، مع السيارة التي ارتبطت بها.</p>
+      </div>
+      <div class="legends">
+        <article class="legend">
+          <img src="f1/senna.jpg" alt="سيارة ماكلارين MP4/4 من موسم ١٩٨٨" loading="lazy" width="1400" height="895">
+          <div class="txt"><div class="nm">أيرتون سينا</div><div class="car">ماكلارين MP4/4 · ١٩٨٨</div><p>ثلاثة ألقاب عالم مع ماكلارين، وأحد أعظم من قاد سيارة فورمولا ١. صورة السيارة من متحف، رخصة CC0.</p></div>
+        </article>
+        <article class="legend">
+          <img src="f1/schumacher.jpg" alt="مايكل شوماخر يقود فيراري F2004 في إنديانابوليس ٢٠٠٤" loading="lazy" width="1400" height="933">
+          <div class="txt"><div class="nm">مايكل شوماخر</div><div class="car">فيراري F2004 · ٢٠٠٤</div><p>سبعة ألقاب عالم، وسيارة F2004 التي فاز بها بلقب ٢٠٠٤. صورة: Rick Dikeman / ويكيميديا كومنز، CC BY-SA 3.0.</p></div>
+        </article>
+        <article class="legend">
+          <img src="f1/fangio.jpg" alt="خوان مانويل فانخيو بسيارة مرسيدس W196 في نوربورغرينغ ١٩٥٤" loading="lazy" width="1400" height="933">
+          <div class="txt"><div class="nm">خوان مانويل فانخيو</div><div class="car">مرسيدس W196 · ١٩٥٤</div><p>خمسة ألقاب عالم في الخمسينيات، منها لقباه مع مرسيدس في ١٩٥٤ و١٩٥٥. صورة أرشيفية: Agridecumantes / ويكيميديا كومنز، CC BY-SA 3.0.</p></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="hamdy">
+      <figure>
+        <img src="f1/hamdy-car.jpg" alt="سيارة فيراري 488 تشالنج إيفو، الفئة التي شارك بها محمد حمدي" loading="lazy" width="1400" height="933">
+      </figure>
+      <div class="body">
+        <div class="kicker">مصري على حلبات فيراري</div>
+        <h3>محمد حمدي</h3>
+        <div class="role">Mohamed Hamdy · Ferrari Challenge Europe · Trofeo Pirelli AM</div>
+        <p>أول مصري ينضم إلى فريق فيراري، ونافس في بطولة فيراري تشالنج أوروبا موسم ٢٠٢٣ بفئة Trofeo Pirelli AM على سيارة فيراري 488 تشالنج. بدأ من الكارتينج في مصر، وخاض تجارب مع فريق AF Corse على حلبة بول ريتشارد في فرنسا قبل انضمامه.</p>
+        <ul class="facts">
+          <li><b>12</b>سباقًا في موسمه الأول</li>
+          <li><b>31</b>نقطة في 2023 Trofeo Pirelli AM</li>
+          <li><b>الثامن</b>أفضل نتيجة له، في فالنسيا Race-1</li>
+          <li><b>الحادي عشر</b>ترتيبه في فئته موسم ٢٠٢٣</li>
+        </ul>
+        <p class="note">محمد حمدي ليس سائق فورمولا ١، ولم يقد في البطولة. مكانه الحقيقي هو فيراري تشالنج أوروبا، ضمن برنامج سائقي فيراري للسيارات السياحية (GT)، وهذا ما تصفه صفحات فيراري الرسمية.</p>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4>المصادر</h4>
+      <ul>
+        <li><a href="https://www.ferrari.com/en-EN/corse-clienti/drivers/mohamed-hamdy" rel="noopener" target="_blank">فيراري — الملف الرسمي لمحمد حمدي</a> (الانضمام ٢٠٢٣، ١٢ سباقًا، ٣١ نقطة، المركز ١١ في فئته، أفضل نتيجة ثامنًا في فالنسيا).</li>
+        <li><a href="https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship" rel="noopener" target="_blank">ويكيبيديا — بطولة العالم للفورمولا ١ ٢٠٢٦</a> (أنتونيللي البطل، مرسيدس للصانعين، فيرشتابن الوصيف، ٢٣ جولة، ١١ فريقًا).</li>
+        <li><a href="https://www.coatingsworld.com/breaking-news/kapci-coatings-announces-official-sponsorship-of-mohamed-hamdy/" rel="noopener" target="_blank">Coatings World — أول سائق مصري يشارك مع فيراري</a>.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Ayrton_Senna" rel="noopener" target="_blank">ويكيبيديا — أيرتون سينا</a>، <a href="https://en.wikipedia.org/wiki/Michael_Schumacher" rel="noopener" target="_blank">مايكل شوماخر</a>، <a href="https://en.wikipedia.org/wiki/Juan_Manuel_Fangio" rel="noopener" target="_blank">خوان مانويل فانخيو</a>.</li>
+        <li>الصور: ويكيميديا كومنز، برخص CC0 وCC BY 4.0 وCC BY-SA 3.0/4.0 — التفاصيل الكاملة لكل صورة في ملف CREDITS.md داخل المستودع.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="brandline">Redline Works</span>
+  <span>استوديو إعلانات رياضة المحركات، تورينو — موقع تجريبي بغرض العرض.</span>
+  <a href="#vx">إلى الأعلى ↑</a>
+</footer>
+
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.min.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ================= data ================= */
+const N = 14;
+const CAMPAIGNS = [
+ {brand:'Night Apex', title:'فرملة متأخرة، دخول مبكر', head:['فرملة متأخرة،','دخول مبكر.'], layout:'band', color:'#D01C35', ink:'#FFF3F1', fy:.55, role:'حملة سباق', channels:'تلفزيون · رقمي · طرق', year:'2026', stats:[['+42%','مبيعات التذاكر'],['1','ليلة تصوير مبللة']], body:'انطلاق سباق ليلي صُوّر في ليلة مبللة واحدة. كل إطار أضاءته أضواء الحلبة نفسها وأضواء السيارة الخلفية، ولا شيء غيرها.', img:'img/01-night-apex.webp'},
+ {brand:'Long Exposure', title:'السرعة توصّلنا', head:['السرعة','توصّلنا.'], layout:'full', color:'#FF5A3C', ink:'#FFF6F0', fy:.6, role:'فيلم سلسلة وصور', channels:'فيلم · سوشيال · طرق', year:'2026', stats:[['9M','مشاهدة للفيلم'],['30ث','لكل تعريض']], body:'سلسلة ليلية تُروى بالضوء فقط. تعريضات ثلاثين ثانية تحوّل كل لفّة إلى خط أحمر واحد يعبر المدينة.', img:'img/06-trails.webp'},
+ {brand:'Flagfall', title:'النهاية عقلية', head:['النهاية','عقلية'], layout:'side', color:'#E5E5E0', ink:'#141414', fy:.4, role:'منصة علامة', channels:'طرق · مطبوعات · سوشيال', year:'2026', stats:[['18k','عضو جديد'],['+27%','تجديدات']], body:'نادٍ للأعضاء لهواة السباقات. علم واحد وفكرة واحدة: اللفّة الأخيرة هي التي يتذكرها الناس.', img:'img/05-flag.webp'},
+ {brand:'Paddle Shift', title:'التحكم يصنع الحرية', head:['التحكم','يصنع الحرية.'], layout:'band', color:'#A3967F', ink:'#141414', fy:.45, role:'إطلاق منتج، CGI', channels:'رقمي · تجزئة · سوشيال', year:'2025', stats:[['2','يومان حتى النفاد'],['4.9','متوسط التقييم']], body:'حملة إطلاق لعجلة محاكاة سباقات مبنية مثل الحقيقية. صوّرناها داخل قمرة حقيقية ولم نخبر أحدًا أيهما الحقيقية.', img:'img/04-wheel.webp'},
+ {brand:'Kerbline', title:'التماس يبني السرعة', head:['التماس','يبني السرعة.'], layout:'full', color:'#B3122B', ink:'#FFF1F1', fy:.45, role:'حملة وطرق', channels:'طرق · مطبوعات · تجزئة', year:'2025', stats:[['+31%','مبيعات الموسم'],['600','ملصق ورشة']], body:'إطارات بيعت بصدق: مكدّسة ومخدوشة وصُوّرت بعد عطلة سباق كاملة، والمطاط لا يزال دافئًا.', img:'img/03-tyres.webp'},
+ {brand:'Pit Nine', title:'نفس الشغف', head:['نفس','الشغف.'], layout:'side', color:'#7A1020', ink:'#FFEDEF', fy:.5, role:'هوية فريق', channels:'فيلم · سوشيال · مطبوعات', year:'2025', stats:[['3×','استفسارات رعاة'],['1','ورشة واحدة']], body:'هوية جديدة لفريق خاص يعمل من ورشة واحدة. السيارة تبقى تحت غطائها حتى تنطفئ الأضواء.', img:'img/07-garage.webp'},
+ {brand:'Visor Labs', title:'صُنع لأكثر', head:['صُنع','لأكثر.'], layout:'band', color:'#E5E5E0', ink:'#141414', fy:.4, role:'فيلم منتج وصور', channels:'تلفزيون · رقمي · تجزئة', year:'2025', stats:[['12M','ظهور إعلاني'],['9 أشهر','من الاختبار']], body:'إطلاق خوذة صُوّر كبورتريه. ضوء جانبي وطاولة عمل هادئة وقشرة أخذت تسعة أشهر لتصل.', img:'img/02-helmet.webp'},
+ {brand:'Gravel Hour', title:'ظروف مختلفة', head:['ظروف','مختلفة.'], layout:'full', color:'#A3967F', ink:'#141414', fy:.5, role:'حملة رالي', channels:'فيلم · طرق · سوشيال', year:'2024', stats:[['+58%','متفرجين'],['14','مرحلة غابة']], body:'سلسلة رالي بيعت على الشيء الذي لا يمنحه الأسفلت: الطقس والغبار ومرحلة في غابة عند الغروب.', img:'img/08-rally.webp'},
+ {brand:'Kart Nove', title:'ابدأ صغيرًا، افرمل متأخرًا', head:['ابدأ صغيرًا،','افرمل متأخرًا'], layout:'side', color:'#FF5A3C', ink:'#FFF6F0', fy:.55, role:'حملة وصور', channels:'طرق · سوشيال', year:'2024', stats:[['2.1k','ناشئ جديد'],['+40%','حجوزات نهاية الأسبوع']], body:'مدرسة كارتينج لأطفال يعرفون كل خط سباق بالفطرة. صُوّرت على مستوى الحلبة، حيث يجلس السائقون.', img:'img/09-kart.webp'},
+ {brand:'Rosso 62', title:'روح قديمة، لفّة جديدة', head:['روح قديمة،','لفّة جديدة.'], layout:'band', color:'#949291', ink:'#111111', fy:.55, role:'فيلم تراثي', channels:'فيلم · مطبوعات · فعاليات', year:'2024', stats:[['640k','مشاهدة'],['62 عامًا','بعد أول سباق']], body:'سيارة رودستر من ١٩٦٢ أُعيدت إلى الحظيرة التي سبقت منها. صُوّرت على فيلم، صباحًا، والأبواب مفتوحة.', img:'img/10-roadster.webp'},
+ {brand:'Lights Out', title:'خمسة أحمر، ثم انطلق', head:['خمسة أحمر،','ثم انطلق.'], layout:'full', color:'#D01C35', ink:'#FFF3F1', fy:.35, role:'افتتاح موسم', channels:'تلفزيون · سينما · طرق', year:'2023', stats:[['21M','مشاهد مباشر'],['5','ثوانٍ من الصمت']], body:'افتتاح الموسم رُوي في الثواني الخمس التي تسبق الانطلاق. خمسة أضواء حمراء، شبكة فارغة، وملعب يحبس أنفاسه.', img:'img/11-lights.webp'},
+ {brand:'Hot Disc', title:'افرمل أقوى', head:['افرمل','أقوى'], layout:'side', color:'#F2F0EA', ink:'#B3122B', fy:.5, role:'حملة منتج', channels:'مطبوعات · رقمي', year:'2023', stats:[['+36%','طلبات الوكلاء'],['900°','حرارة القرص']], body:'فرامل كربون صُوّرت في حرارة عملها. انتظرنا حتى يتوهج القرص، وكان أمامنا أربع ثوانٍ للتصوير.', img:'img/12-brake.webp'},
+ {brand:'Dune Seven', title:'رمل في علبة التروس', head:['رمل في','علبة التروس'], layout:'band', color:'#C9A27A', ink:'#141414', fy:.5, role:'فيلم رالي صحراوي', channels:'فيلم · طرق · سوشيال', year:'2023', stats:[['7 أيام','في الكثبان'],['3M','مشاهدة عضوية']], body:'سبعة أيام وشاحنة واحدة وصحراء تعيد كتابة الطريق كل ليلة. الفيلم مقطوع من أربعين ساعة تصوير داخلي.', img:'img/13-desert.webp'},
+ {brand:'Pitwall Radio', title:'بوكس، بوكس، بوكس', head:['بوكس،','بوكس، بوكس.'], layout:'full', color:'#7A1020', ink:'#FFEDEF', fy:.5, role:'هوية بودكاست', channels:'صوت · سوشيال · طرق', year:'2023', stats:[['480k','مستمع أسبوعي'],['+64%','مشتركين']], body:'هوية لبودكاست استراتيجية السباقات. كل ملصق لوحة بوكس فارغة، يملأها المستمعون يوم السباق.', img:'img/14-pitboard.webp'}
+];
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp = (a,b,t)=>a+(b-a)*t;
+const easeInOutCubic = t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const easeOutQuart = t=>1-Math.pow(1-t,4);
+const easeOutCubic = t=>1-Math.pow(1-t,3);
+
+/* ================= theme ================= */
+const root = document.documentElement;
+const vx = $('#vx');
+const themeBtn = $('#themeBtn');
+function applyTheme(t){
+  vx.dataset.theme = t; root.dataset.theme = t; root.style.colorScheme = t;
+  $('meta[name="theme-color"]').setAttribute('content', t==='light' ? '#f5f3f2' : '#0d0809');
+  themeBtn.setAttribute('aria-pressed', String(t==='light'));
+  try{ localStorage.setItem('rw-theme', t); }catch(e){}
+}
+let theme = 'dark';
+try{ theme = localStorage.getItem('rw-theme') || 'dark'; }catch(e){}
+applyTheme(theme);
+
+/* ================= static UI built from data ================= */
+const counterStrip = $('#counterStrip');
+CAMPAIGNS.forEach((c,i)=>{ const s=document.createElement('span'); s.textContent=String(i+1).padStart(2,'0'); counterStrip.append(s); });
+const metaStack = $('#metaStack');
+const titleStack = $('#titleStack');
+CAMPAIGNS.forEach((c,i)=>{
+  const m=document.createElement('div'); m.className='m'; m.textContent=`${c.role} · ${c.channels} · ${c.year}`; metaStack.append(m);
+  const h=document.createElement('h2'); h.className='t'; h.innerHTML=`<span class="dot" style="background:${c.color}"></span><span>${c.brand}</span>`; titleStack.append(h);
+});
+const ticks = $('#ticks');
+CAMPAIGNS.forEach((c,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='tick'; b.setAttribute('aria-label',`${c.brand} — ${c.title}`);
+  b.innerHTML=`<i></i><span class="tip">${c.brand}</span>`; ticks.append(b);
+});
+const indexList = $('#indexList');
+CAMPAIGNS.forEach((c,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='row';
+  b.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span><span class="dot" style="background:${c.color}"></span><span class="brand">${c.brand}</span><span class="ttl">${c.title}</span><span class="yr">${c.year}</span>`;
+  indexList.append(b);
+});
+
+/* contact copy */
+const copyBtn = $('#copyBtn'), copyStatus = $('#copyStatus');
+copyBtn.addEventListener('click', async ()=>{
+  try{ await navigator.clipboard.writeText('hello@redlineworks.studio'); }catch(e){}
+  copyBtn.classList.add('copied'); copyStatus.textContent='تم نسخ البريد';
+  clearTimeout(copyBtn._t); copyBtn._t=setTimeout(()=>{copyBtn.classList.remove('copied');copyStatus.textContent='';},1800);
+});
+
+/* ================= card art (1024 x 640 canvas per card) ================= */
+const CW=1024, CH=640;
+function rrect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function fontFor(ctx,size,weight,family,stretch){
+  try{ ctx.fontStretch = stretch==='72%' ? 'condensed' : (stretch==='86%' ? 'semi-condensed' : 'normal'); }catch(e){}
+  ctx.font = `${weight} ${size}px "${family}"`;
+}
+function fitFont(ctx,lines,maxW,startSize,weight,family,stretch,minSize){
+  let size=startSize;
+  while(size>(minSize||18)){
+    fontFor(ctx,size,weight,family,stretch);
+    if(lines.every(l=>ctx.measureText(l).width<=maxW)) break;
+    size-=2;
+  }
+  return size;
+}
+function coverDraw(ctx,img,x,y,w,h,fy){
+  const ir=img.naturalWidth/img.naturalHeight, r=w/h;
+  let sw,sh,sx,sy;
+  if(ir>r){ sh=img.naturalHeight; sw=sh*r; sx=(img.naturalWidth-sw)/2; sy=0; }
+  else { sw=img.naturalWidth; sh=sw/r; sx=0; sy=(img.naturalHeight-sh)*clamp(fy,0,1); }
+  ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+}
+function pillWidth(ctx,name,size){ fontFor(ctx,size,800,'Anybody','72%'); return ctx.measureText(name).width + size*1.5; }
+function drawPill(ctx,name,anchorY,size,ink,cardColor,side,anchorX){
+  fontFor(ctx,size,800,'Anybody','72%');
+  const tw=ctx.measureText(name).width, dot=size*.36, pad=size*.5, w=tw+dot*2+pad;
+  const x = side==='left' ? anchorX : anchorX - w;
+  const cy = anchorY, r=dot;
+  ctx.fillStyle=ink; ctx.beginPath(); ctx.arc(x+r,cy,r,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=cardColor; ctx.beginPath(); ctx.arc(x+r,cy,r*.42,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=ink; ctx.textAlign='left'; ctx.textBaseline='middle';
+  ctx.fillText(name, x+dot*2+pad*.4, cy+size*.02);
+  return w;
+}
+function drawCardArt(c,img){
+  const cv=document.createElement('canvas'); cv.width=CW; cv.height=CH;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle=c.color; ctx.fillRect(0,0,CW,CH);
+  ctx.direction='rtl'; ctx.textBaseline='alphabetic';
+  const m=30;
+  if(c.layout==='band'){
+    rrect(ctx,m,168,CW-m*2,CH-168-m,20); ctx.save(); ctx.clip();
+    if(img) coverDraw(ctx,img,m,168,CW-m*2,CH-168-m,c.fy);
+    ctx.restore();
+    const maxW=620; let size=fitFont(ctx,c.head, maxW, 62, 700, 'Aref Ruqaa');
+    let asc=0, desc=0, lh=0;
+    for(let tries=0; tries<24; tries++){
+      fontFor(ctx,size,700,'Aref Ruqaa'); lh=size*.94; asc=0; desc=0;
+      c.head.forEach(l=>{ const m=ctx.measureText(l); asc=Math.max(asc,m.actualBoundingBoxAscent); desc=Math.max(desc,m.actualBoundingBoxDescent); });
+      if(asc + desc + (c.head.length-1)*lh <= 140) break;
+      size -= 2;
+    }
+    fontFor(ctx,size,700,'Aref Ruqaa'); ctx.fillStyle=c.ink; ctx.textAlign='left';
+    const block=asc+desc+(c.head.length-1)*lh, top=14+(140-block)/2, first=top+asc;
+    c.head.forEach((l,i)=>ctx.fillText(l, CW-42-ctx.measureText(l).width, first+lh*i));
+    drawPill(ctx,c.brand,64,38,c.ink,c.color,'left',40);
+  } else if(c.layout==='side'){
+    rrect(ctx,m,m,CW-m-250,CH-m*2,20); ctx.save(); ctx.clip();
+    if(img) coverDraw(ctx,img,m,m,CW-m-250,CH-m*2,c.fy);
+    ctx.restore();
+    const maxW=180; let size=fitFont(ctx,c.head, maxW, 58, 700, 'Aref Ruqaa');
+    fontFor(ctx,size,700,'Aref Ruqaa'); ctx.fillStyle=c.ink; ctx.textAlign='left';
+    const lh=size*1.06;
+    c.head.forEach((l,i)=>{ const y=CH-48-(c.head.length-1-i)*lh; ctx.fillText(l, CW-38-ctx.measureText(l).width, y); });
+    drawPill(ctx,c.brand,70,32,'#ffffff',c.color,'right',CW-38);
+  } else {
+    rrect(ctx,18,18,CW-36,CH-36,22); ctx.save(); ctx.clip();
+    if(img) coverDraw(ctx,img,18,18,CW-36,CH-36,c.fy);
+    const g=ctx.createLinearGradient(0,CH*.38,0,CH); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.62)');
+    ctx.fillStyle=g; ctx.fillRect(18,18,CW-36,CH-36);
+    ctx.restore();
+    let size=fitFont(ctx,c.head, CW-116, 76, 700, 'Aref Ruqaa'), asc=0, lh=0;
+    for(let tries=0; tries<24; tries++){
+      fontFor(ctx,size,700,'Aref Ruqaa'); lh=size*.92; asc=0;
+      c.head.forEach(l=>{ asc=Math.max(asc, ctx.measureText(l).actualBoundingBoxAscent); });
+      if(asc + (c.head.length-1)*lh <= CH-150) break;
+      size -= 2;
+    }
+    fontFor(ctx,size,700,'Aref Ruqaa'); ctx.fillStyle='#ffffff'; ctx.textAlign='left';
+    c.head.forEach((l,i)=>{ const y=CH-62-(c.head.length-1-i)*lh; ctx.fillText(l, CW-58-ctx.measureText(l).width, y); });
+    fontFor(ctx,30,800,'Anybody','72%'); const tw=ctx.measureText(c.brand).width;
+    const pw=tw+30*2+30, ph=54, px=40, py=40;
+    ctx.fillStyle=c.color; rrect(ctx,px,py,pw,ph,27); ctx.fill();
+    ctx.save(); ctx.translate(px+15,py+ph/2);
+    ctx.fillStyle=c.ink; ctx.beginPath(); ctx.arc(11,0,11,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=c.color; ctx.beginPath(); ctx.arc(11,0,4.6,0,Math.PI*2); ctx.fill();
+    fontFor(ctx,30,800,'Anybody','72%'); ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillStyle=c.ink;
+    ctx.fillText(c.brand, 30, 1);
+    ctx.restore();
+  }
+  return cv;
+}
+
+/* ================= three.js scene ================= */
+const stage = $('#stage');
+const state = {
+  disp: reduceMotion?0:-5.5, target:0, v:0, warp:0, spin:0, travel:0, openAmount:0,
+  look:{x:0,y:0}, lookT:{x:0,y:0}, accent:new THREE.Color(CAMPAIGNS[0].color), accentT:new THREE.Color(CAMPAIGNS[0].color),
+  openIndex:-1, hover:-1, pointer:{x:0,y:0,inside:false}, drag:false, scrollTo:null, glint:0
+};
+let renderer=null, scene=null, camera=null, bgScene=null, bgCam=null, bgMesh=null, cards=[], clock=null, raf=0, webglOK=true;
+
+const RIG = ()=> (innerWidth/innerHeight < .85)
+  ? { axis:[.65,-.75], r:2.45, step:.82, dz:1.4, z0:-6.4, tilt:.95, th0:1.95, dir:-1, fov:64 }
+  : { axis:[1.6,-.45], r:2.8, step:.8, dz:1.35, z0:-5.4, tilt:.86, th0:2.75, dir:-1, fov:50 };
+
+function stageColor(){
+  const c = getComputedStyle(vx).getPropertyValue('--bg').trim();
+  return new THREE.Color(c);
+}
+const CARD_VS = `
+varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying vec2 vP;
+void main(){
+  vUv = uv; vP = position.xy;
+  vec4 mv = modelViewMatrix * vec4(position,1.0);
+  vV = -mv.xyz;
+  vN = normalize(normalMatrix * normal);
+  gl_Position = projectionMatrix * mv;
+}`;
+const CARD_FS = `
+uniform sampler2D uTex; uniform vec3 uColor; uniform vec3 uLit; uniform vec3 uStage;
+uniform float uAlpha; uniform float uFog; uniform float uGlint; uniform float uHover; uniform float uUseTex;
+varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying vec2 vP;
+float sdRoundBox(vec2 p, vec2 b, float r){ vec2 q = abs(p)-b+r; return min(max(q.x,q.y),0.0)+length(max(q,0.0))-r; }
+void main(){
+  float d = sdRoundBox(vP, vec2(1.25,0.78125), 0.085);
+  float aa = fwidth(d)*1.2;
+  float cov = 1.0 - smoothstep(-aa, aa, d);
+  if(cov < 0.002) discard;
+  vec3 N = normalize(vN); if(!gl_FrontFacing) N = -N;
+  vec3 V = normalize(vV);
+  float facing = clamp(dot(N,V),0.0,1.0);
+  vec4 tex = texture2D(uTex, vUv);
+  vec3 col = gl_FrontFacing ? mix(uColor, tex.rgb, uUseTex) : uColor*0.58;
+  col *= (0.84+0.16*facing);
+  float edgeGlow = smoothstep(-0.05,0.0,d);
+  float fres = pow(1.0-facing,3.0);
+  float lambert = clamp(dot(N, vec3(0.0,0.0,1.0)),0.0,1.0);
+  col += uLit*(edgeGlow*0.3+fres*0.22)*(0.35+lambert);
+  float g = vUv.x*0.85 + vUv.y*0.4 - uGlint;
+  if(uGlint > -0.4 && uGlint < 1.6) col += uLit*0.2*exp(-60.0*g*g);
+  col += uHover*0.035;
+  col = mix(col, uStage, uFog);
+  gl_FragColor = vec4(col, cov*uAlpha);
+}`;
+const BG_FS = `
+uniform vec2 uRes; uniform vec2 uCore; uniform float uSpin; uniform float uDisp; uniform float uTravel;
+uniform float uOpen; uniform float uLight; uniform vec3 uAccent; uniform vec3 uStage;
+void main(){
+  vec2 uv = gl_FragCoord.xy/uRes;
+  float aspect = uRes.x/uRes.y;
+  vec2 p = (gl_FragCoord.xy-uCore)/uRes.y;
+  float r = length(p);
+  float a = atan(p.y,p.x);
+  float vign = smoothstep(1.3,0.15,length((uv-0.5)*vec2(aspect,1.0)));
+  float S = uSpin*2.0 + uDisp*0.15;
+  float rays = pow((0.5+0.5*sin(9.0*a+2.0*S))*(0.5+0.5*sin(23.0*a-3.0*S+1.7)),3.0)*exp(-2.4*r)*smoothstep(0.0,0.14,r);
+  float rv = 1.0-abs(fract(log(r+0.001)*2.4-uTravel)-0.5)*2.0;
+  float rings = pow(max(rv,0.0),22.0)*smoothstep(0.06,0.35,r)*exp(-1.1*r);
+  float halo = exp(-5.2*r);
+  float core = exp(-260.0*r*r);
+  vec3 tint = mix(vec3(1.0,0.96,0.95), uAccent, 0.5);
+  vec3 col;
+  if(uLight < 0.5){
+    col = uStage*mix(0.5,1.0,vign) + tint*(halo*0.26+rays*0.15) + vec3(1.0)*rings*0.04 + vec3(1.0,0.97,0.96)*core*0.72;
+    col *= (1.0-uOpen*0.6);
+  } else {
+    col = uStage*mix(0.9,1.0,vign);
+    col = mix(col, mix(vec3(1.0),uAccent,0.2), halo*0.3);
+    col += vec3(1.0)*(rays*0.09+core*0.3) - vec3(0.025)*rings;
+    col = mix(col, vec3(0.955,0.95,0.94), uOpen*0.55);
+  }
+  float grain = (fract(sin(dot(gl_FragCoord.xy+fract(uSpin)*100.0, vec2(12.9898,78.233)))*43758.5453)-0.5)*(uLight<0.5?0.04:0.028);
+  col += grain;
+  gl_FragColor = vec4(col,1.0);
+}`;
+
+function smoothstep(a,b,x){ const t=clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); }
+
+function buildCard(i){
+  const c = CAMPAIGNS[i];
+  const geo = new THREE.PlaneGeometry(2.5,1.5625,40,1);
+  const base = geo.attributes.position.array.slice();
+  const uniforms = {
+    uTex:{value:null}, uColor:{value:new THREE.Color(c.color)}, uLit:{value:new THREE.Color(1,.96,.95)},
+    uStage:{value:stageColor()}, uAlpha:{value:0}, uFog:{value:0}, uGlint:{value:-3}, uHover:{value:0}, uUseTex:{value:0}
+  };
+  const mat = new THREE.ShaderMaterial({vertexShader:CARD_VS, fragmentShader:CARD_FS, uniforms, transparent:true, side:THREE.DoubleSide, depthTest:true, depthWrite:false});
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.frustumCulled = false;
+  scene.add(mesh);
+  const card = {i, mesh, geo, base, uniforms, tex:null, canvas:null, img:null, hover:0, openP:0, alpha:0, X:0};
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = ()=>{ card.img = img; paint(card); };
+  img.onerror = ()=>{ paint(card); };
+  img.src = c.img;
+  cards.push(card);
+}
+function paint(card){
+  const c = CAMPAIGNS[card.i];
+  card.canvas = drawCardArt(c, card.img);
+  if(!card.tex){
+    card.tex = new THREE.CanvasTexture(card.canvas);
+    card.tex.colorSpace = THREE.NoColorSpace;
+    card.tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    card.tex.minFilter = THREE.LinearMipmapLinearFilter;
+    card.tex.magFilter = THREE.LinearFilter;
+    card.tex.generateMipmaps = true;
+    card.uniforms.uTex.value = card.tex;
+    if(card.img) card.uniforms.uUseTex.value = 1;
+  } else {
+    card.tex.image = card.canvas;
+    card.tex.needsUpdate = true;
+    if(card.img) card.uniforms.uUseTex.value = 1;
+  }
+}
+
+function bend(card, k){
+  if(Math.abs(k - (card.lastK||0)) < 1e-4) return;
+  card.lastK = k;
+  const pos = card.geo.attributes.position, nrm = card.geo.attributes.normal, base = card.base;
+  for(let i=0;i<pos.count;i++){
+    const x = base[i*3], y = base[i*3+1];
+    if(k < 1e-4){ pos.setXYZ(i,x,y,0); nrm.setXYZ(i,0,0,1); }
+    else { pos.setXYZ(i, Math.sin(x*k)/k, y, (1-Math.cos(x*k))/k); nrm.setXYZ(i, -Math.sin(x*k), 0, Math.cos(x*k)); }
+  }
+  pos.needsUpdate = true; nrm.needsUpdate = true;
+}
+
+function initGL(){
+  try{
+    renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, powerPreference:'high-performance'});
+    renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+    renderer.autoClear = false;
+    renderer.domElement.style.cssText = 'display:block;width:100%;height:100%';
+    stage.append(renderer.domElement);
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(RIG().fov, 1, .05, 120);
+    camera.position.set(0,0,0);
+    bgScene = new THREE.Scene();
+    bgCam = new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+    bgMesh = new THREE.Mesh(new THREE.PlaneGeometry(2,2), new THREE.ShaderMaterial({
+      vertexShader:'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
+      fragmentShader:BG_FS, depthTest:false, depthWrite:false,
+      uniforms:{ uRes:{value:new THREE.Vector2(1,1)}, uCore:{value:new THREE.Vector2(innerWidth/2,innerHeight/2)},
+        uSpin:{value:0}, uDisp:{value:0}, uTravel:{value:0}, uOpen:{value:0}, uLight:{value:0},
+        uAccent:{value:new THREE.Color(CAMPAIGNS[0].color)}, uStage:{value:stageColor()} }
+    }));
+    bgScene.add(bgMesh);
+    CAMPAIGNS.forEach((_,i)=>buildCard(i));
+    resizeGL();
+    clock = new THREE.Clock();
+    loop();
+  }catch(e){
+    webglOK = false;
+    console.warn('WebGL unavailable', e);
+    fallbackRow();
+  }
+}
+function resizeGL(){
+  if(!renderer) return;
+  const w = stage.clientWidth || innerWidth, h = stage.clientHeight || innerHeight;
+  renderer.setSize(w,h,false);
+  camera.aspect = w/h; camera.fov = RIG().fov; camera.updateProjectionMatrix();
+  bgMesh.material.uniforms.uRes.value.set(w*renderer.getPixelRatio(), h*renderer.getPixelRatio());
+}
+function slotRect(){
+  const r = $('#caseSlot').getBoundingClientRect(), s = stage.getBoundingClientRect();
+  return {x:r.left-s.left, y:r.top-s.top, w:r.width, h:r.height};
+}
+const _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4();
+function step(dt, t){
+  const rig = RIG();
+  const rect = vx.getBoundingClientRect();
+  const runway = Math.max(1, vx.offsetHeight - $('#pin').offsetHeight);
+  const p = clamp(-rect.top/runway,0,1) * (N-1);
+  state.target = p;
+  const rate = reduceMotion ? 40 : 6;
+  const prev = state.disp;
+  state.disp += (state.target - state.disp) * (1 - Math.exp(-rate*dt));
+  state.v = (state.disp - prev)/Math.max(dt,1e-4);
+  const warpT = reduceMotion ? 0 : clamp(Math.abs(state.v)*.32, 0, 1.3);
+  state.warp += (warpT - state.warp) * (1 - Math.exp(-5*dt));
+  if(!reduceMotion) state.spin += dt*.03*(1 - state.openAmount*.7);
+  state.travel = state.disp*.5 + t*.04;
+  state.openAmount += ((state.openIndex>=0?1:0) - state.openAmount) * (1 - Math.exp(-5*dt));
+  state.look.x += (state.lookT.x - state.look.x) * (1 - Math.exp(-3*dt));
+  state.look.y += (state.lookT.y - state.look.y) * (1 - Math.exp(-3*dt));
+  camera.rotation.set(reduceMotion?0:state.look.y*.035, reduceMotion?0:-state.look.x*.05, 0);
+  const accentIdx = state.openIndex>=0 ? state.openIndex : ((Math.round(state.disp)%N)+N)%N;
+  state.accentT.set(CAMPAIGNS[accentIdx].color);
+  state.accent.lerp(state.accentT, 1 - Math.exp(-3*dt));
+  const lit = vx.dataset.theme === 'light' ? new THREE.Color(1,1,1) : new THREE.Color(1,.96,.95);
+  const stageCol = stageColor();
+  const slot = state.openAmount > .001 ? slotRect() : null;
+
+  for(const card of cards){
+    let X = ((card.i - state.disp) % N + N) % N;
+    if(X > 11.5) X -= N;
+    card.X = X;
+    const U = rig.th0 + rig.dir*X*rig.step*(1 - state.warp*.06) + state.spin;
+    let px = rig.axis[0] + rig.r*Math.cos(U);
+    let py = rig.axis[1] + rig.r*Math.sin(U);
+    let pz = rig.z0 - X*rig.dz*(1 + state.warp*.2);
+    const n = new THREE.Vector3(-Math.cos(U), -Math.sin(U), rig.tilt*(1 + card.hover*.35)).normalize();
+    const up = new THREE.Vector3(0,1,0).sub(n.clone().multiplyScalar(n.y)).normalize();
+    const right = new THREE.Vector3().crossVectors(up,n).normalize();
+    _m.makeBasis(right, up, n);
+    const spiralQ = new THREE.Quaternion().setFromRotationMatrix(_m);
+    if(card.hover > 0){
+      const tx = rig.axis[0]-px, ty = rig.axis[1]-py, tl = Math.hypot(tx,ty)||1;
+      px += (tx/tl)*.32*card.hover; py += (ty/tl)*.32*card.hover; pz += .3*card.hover;
+    }
+    const spiralP = new THREE.Vector3(px,py,pz);
+    let pos = spiralP.clone(), quat = spiralQ.clone();
+    const target = state.openIndex === card.i ? 1 : 0;
+    const dur = target ? .95 : .85;
+    const stepP = dt/dur;
+    card.openP = reduceMotion ? target : (target ? Math.min(1, card.openP + stepP) : Math.max(0, card.openP - stepP));
+    if(card.openP > 0 && slot){
+      const F = Math.max(40, Math.min(slot.w, slot.h*1.6));
+      const D = 2.5*innerHeight/(2*F*Math.tan(rig.fov*Math.PI/360));
+      const cx = slot.x + slot.w/2, cy = slot.y + slot.h/2;
+      const ndc = new THREE.Vector3((cx/innerWidth)*2-1, -(cy/innerHeight)*2+1, .5).unproject(camera);
+      const dir = ndc.sub(camera.position).normalize();
+      const tp = camera.position.clone().add(dir.multiplyScalar(D));
+      const camQ = camera.quaternion.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(state.pointer.y*.1, -state.pointer.x*.14, 0)));
+      const e = target ? easeInOutCubic(card.openP) : easeOutQuart(card.openP);
+      pos = spiralP.clone().lerp(tp, e);
+      pos.z += Math.sin(Math.PI*e)*.7;
+      quat = spiralQ.clone().slerp(camQ, e);
+      quat.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1), Math.sin(Math.PI*e)*.22*(card.roll||1)));
+      card.mesh.material.depthTest = card.openP <= .02;
+    } else {
+      card.mesh.material.depthTest = true;
+    }
+    card.mesh.position.copy(pos);
+    card.mesh.quaternion.copy(quat);
+    card.mesh.scale.setScalar(1 + .035*card.hover);
+    const k = .42*(1 + state.warp*.9)*(1 - card.hover*.25)*(1 - smoothstep(.12,.85,card.openP));
+    bend(card, k);
+    const back = smoothstep(1.5,11,X);
+    const frontFade = smoothstep(-.95,-.25,X)*(1-back*.9)*(1-smoothstep(9.5,11.3,X));
+    const dim = 1 - state.openAmount*(1-card.openP)*.6;
+    const alpha = (frontFade + (1-frontFade)*card.openP)*dim;
+    card.alpha = alpha;
+    card.uniforms.uAlpha.value = alpha;
+    card.uniforms.uFog.value = Math.min(1, back*.35*(1-card.openP) + state.openAmount*(1-card.openP)*.6);
+    card.uniforms.uHover.value = card.hover;
+    card.uniforms.uLit.value.copy(lit);
+    card.uniforms.uStage.value.copy(stageCol);
+    card.uniforms.uGlint.value = card.glint ?? -3;
+    card.mesh.visible = alpha >= .002;
+  }
+  // hover easing + raycast
+  if(state.ndc && state.pointer.inside && !state.drag && !matchMedia('(pointer: coarse)').matches && state.openIndex < 0){
+    raycaster.setFromCamera(state.ndc, camera);
+    const hits = raycaster.intersectObjects(cards.filter(c=>c.alpha>.35).map(c=>c.mesh), false);
+    const hitCard = hits.length ? cards.find(c=>c.mesh === hits[0].object) : null;
+    state.hover = hitCard ? hitCard.i : -1;
+  } else state.hover = -1;
+  for(const card of cards){
+    const targetH = card.i === state.hover ? 1 : 0;
+    const before = card.hover;
+    card.hover += (targetH - card.hover) * (1 - Math.exp(-9*dt));
+    if(before < .02 && card.hover >= .02){ card.glint = -.4; }
+    if(card.hover > .02) card.glint = (card.glint ?? -.4) + dt*2.2;
+  }
+  followPos.x += (followPos.tx - followPos.x)*.22;
+  followPos.y += (followPos.ty - followPos.y)*.22;
+  followEl.style.transform = `translate3d(${followPos.x}px,${followPos.y}px,0)`;
+  const u = bgMesh.material.uniforms;
+  u.uSpin.value = state.spin; u.uDisp.value = state.disp; u.uTravel.value = state.travel;
+  u.uOpen.value = state.openAmount; u.uLight.value = vx.dataset.theme==='light'?1:0;
+  u.uAccent.value.copy(state.accent); u.uStage.value.copy(stageCol);
+  if(cards.length && cards[0].mesh){
+    const front = cards.find(c=>c.i === (((Math.round(state.disp)%N)+N)%N));
+    if(front){
+      const wp = front.mesh.position.clone().project(camera);
+      u.uCore.value.set((wp.x*.5+.5)*u.uRes.value.x, (wp.y*.5+.5)*u.uRes.value.y);
+    }
+  }
+}
+const raycaster = new THREE.Raycaster();
+function loop(){
+  raf = requestAnimationFrame(loop);
+  if(!renderer) return;
+  const dt = Math.min(.05, clock.getDelta());
+  const t = clock.elapsedTime;
+  if(!visible) return;
+  step(dt, t);
+  renderer.clear();
+  renderer.render(bgScene, bgCam);
+  renderer.render(scene, camera);
+  updateUI();
+}
+let visible = true;
+document.addEventListener('visibilitychange', ()=>{ visible = !document.hidden; if(visible && clock) clock.getDelta(); });
+
+/* ================= UI sync ================= */
+const pinEl = $('#pin'), counterRoll = counterStrip.parentElement, meterFill = $('#meterFill'), hint = $('#hint');
+const metaEls = $$('.m', metaStack), titleEls = $$('h2', titleStack), tickEls = $$('.tick', ticks), rowEls = $$('.row', indexList);
+let uiIdx = -1;
+function updateUI(){
+  const idx = clamp(Math.round(state.disp),0,N-1);
+  const c = CAMPAIGNS[idx];
+  meterFill.style.transform = innerWidth<=760 ? `scaleX(${clamp(state.disp/(N-1),0,1)})` : `scaleY(${clamp(state.disp/(N-1),0,1)})`;
+  if(idx !== uiIdx){
+    uiIdx = idx;
+    counterRoll.style.transform = `translateY(${-idx*1.3}em)`;
+    metaEls.forEach((el,i)=>{ el.className = 'm' + (i<idx?' before':'') + (i===idx?' cur':''); });
+    titleEls.forEach((el,i)=>{ el.className = 't' + (i<idx?' before':'') + (i===idx?' cur':''); });
+    tickEls.forEach((el,i)=>el.classList.toggle('cur', i===idx));
+    rowEls.forEach((el,i)=>el.classList.toggle('cur', i===idx));
+    pinEl.style.setProperty('--accent', c.color);
+  }
+  hint.classList.toggle('gone', state.disp/(N-1) > .05);
+  const f = $('#follow');
+  if(state.hover >= 0 && state.openIndex < 0 && state.pointer.inside){
+    const hc = CAMPAIGNS[state.hover];
+    $('#followDot').style.background = hc.color;
+    $('#followName').textContent = hc.brand;
+    f.classList.add('show');
+  } else f.classList.remove('show');
+}
+
+/* ================= navigation ================= */
+function runway(){ return Math.max(1, vx.offsetHeight - pinEl.offsetHeight); }
+function scrollFor(i){ return vx.offsetTop + (i/(N-1))*runway(); }
+function goTo(i, smooth=true){
+  i = clamp(i,0,N-1);
+  window.scrollTo({top: scrollFor(i), behavior: smooth && !reduceMotion ? 'smooth' : 'instant'});
+}
+
+/* ================= case study ================= */
+const caseLayer = $('#caseLayer'), casePanel = $('#casePanel'), caseClose = $('#caseClose');
+const statEls = [];
+function fillCase(i){
+  const c = CAMPAIGNS[i];
+  $('#caseDot').style.background = c.color;
+  $('#caseEyebrow').textContent = `حالة ${String(i+1).padStart(2,'0')} / 14 · ${c.year}`;
+  $('#caseBrand').textContent = c.brand;
+  $('#caseTitle').textContent = c.title;
+  $('#caseBody').textContent = c.body;
+  const stats = $('#caseStats'); stats.innerHTML='';
+  c.stats.forEach(([v,l])=>{
+    const d=document.createElement('div');
+    d.innerHTML = `<b data-val="${v}"></b><span>${l}</span>`;
+    stats.append(d);
+  });
+  const dl = $('#caseMeta'); dl.innerHTML='';
+  [['الدور',c.role],['القنوات',c.channels],['السنة',c.year]].forEach(([k,v])=>{
+    const d=document.createElement('div'); d.innerHTML=`<dt>${k}</dt><dd>${v}</dd>`; dl.append(d);
+  });
+  $('#caseLink').href = `mailto:hello@redlineworks.studio?subject=${encodeURIComponent('Case study: '+c.brand)}`;
+  countUp();
+}
+function countUp(){
+  const els = $$('#caseStats b');
+  const start = performance.now() + 420;
+  els.forEach(el=>{ el.textContent = '0'; });
+  const dur = 900;
+  function frame(now){
+    const t = clamp((now-start)/dur,0,1), e = easeOutCubic(t);
+    els.forEach(el=>{
+      const raw = el.dataset.val;
+      const m = raw.match(/^([^\d]*)([\d.]+)(.*)$/);
+      if(!m){ el.textContent = raw; return; }
+      const pre=m[1], num=parseFloat(m[2]), post=m[3];
+      const dec = (m[2].split('.')[1]||'').length;
+      el.textContent = pre + (num*e).toFixed(dec) + post;
+    });
+    if(t<1) requestAnimationFrame(frame); else els.forEach(el=>el.textContent = el.dataset.val);
+  }
+  requestAnimationFrame(frame);
+}
+function openCase(i, fromList){
+  state.openIndex = i;
+  const card = cards[i]; if(card) card.roll = Math.random()<.5?-1:1;
+  fillCase(i);
+  caseLayer.classList.add('open'); caseLayer.setAttribute('aria-hidden','false');
+  pinEl.classList.add('case-open');
+  window.scrollTo({top: scrollFor(i), behavior:'instant'});
+  if(fromList) closeIndex();
+  closeContact();
+  setTimeout(()=>caseClose.focus({preventScroll:true}), 320);
+}
+function closeCase(){
+  if(state.openIndex < 0) return;
+  state.openIndex = -1;
+  caseLayer.classList.remove('open'); caseLayer.setAttribute('aria-hidden','true');
+  pinEl.classList.remove('case-open');
+  stage.focus({preventScroll:true});
+}
+caseClose.addEventListener('click', closeCase);
+caseLayer.addEventListener('click', e=>{ if(e.target === caseLayer) closeCase(); });
+$('#casePrev').addEventListener('click', ()=>openCase((state.openIndex+N-1)%N));
+$('#caseNext').addEventListener('click', ()=>openCase((state.openIndex+1)%N));
+
+/* ================= index + contact ================= */
+const indexLayer = $('#indexLayer'), indexBtn = $('#indexBtn'), contact = $('#contact'), contactBtn = $('#contactBtn');
+function openIndex(){ indexLayer.classList.add('open'); indexLayer.setAttribute('aria-hidden','false'); indexBtn.setAttribute('aria-expanded','true'); pinEl.classList.add('index-open'); closeContact(); }
+function closeIndex(){ indexLayer.classList.remove('open'); indexLayer.setAttribute('aria-hidden','true'); indexBtn.setAttribute('aria-expanded','false'); pinEl.classList.remove('index-open'); }
+function toggleIndex(){ indexLayer.classList.contains('open') ? closeIndex() : openIndex(); }
+function openContact(){ contact.classList.add('open'); contactBtn.setAttribute('aria-expanded','true'); closeIndex(); }
+function closeContact(){ contact.classList.remove('open'); contactBtn.setAttribute('aria-expanded','false'); }
+indexBtn.addEventListener('click', toggleIndex);
+contactBtn.addEventListener('click', ()=> contact.classList.contains('open') ? closeContact() : openContact());
+themeBtn.addEventListener('click', ()=> applyTheme(vx.dataset.theme === 'dark' ? 'light' : 'dark'));
+rowEls.forEach((el,i)=>{
+  el.addEventListener('mouseenter', ()=>goTo(i));
+  el.addEventListener('focus', ()=>goTo(i));
+  el.addEventListener('click', ()=>openCase(i, true));
+});
+tickEls.forEach((el,i)=> el.addEventListener('click', ()=>goTo(i)));
+document.addEventListener('click', e=>{
+  if(!contact.contains(e.target) && e.target !== contactBtn && !contactBtn.contains(e.target)) closeContact();
+  if(!indexLayer.contains(e.target) && e.target !== indexBtn && !indexBtn.contains(e.target)) closeIndex();
+});
+
+/* ================= pointer, drag, wheel, keys ================= */
+const followEl = $('#follow');
+const followPos = {x:0,y:0,tx:0,ty:0};
+let press = null;
+pinEl.addEventListener('pointermove', e=>{
+  const r = pinEl.getBoundingClientRect();
+  state.pointer.x = ((e.clientX-r.left)/r.width)*2-1;
+  state.pointer.y = -(((e.clientY-r.top)/r.height)*2-1);
+  state.lookT.x = state.pointer.x; state.lookT.y = state.pointer.y;
+  state.pointer.inside = true;
+  state.ndc = new THREE.Vector2(state.pointer.x, state.pointer.y);
+  followPos.tx = e.clientX + 18; followPos.ty = e.clientY + 18;
+  if(press && (Math.abs(e.clientX-press.x) > 5 || Math.abs(e.clientY-press.y) > 5)){
+    state.drag = true; stage.classList.add('is-drag');
+    window.scrollBy(0, -((e.clientY-press.y)*2.2 + (e.clientX-press.x)*1.4));
+    press.x = e.clientX; press.y = e.clientY;
+  }
+});
+pinEl.addEventListener('pointerleave', ()=>{
+  state.pointer.inside = false; state.lookT.x = 0; state.lookT.y = 0; state.hover = -1;
+});
+stage.addEventListener('pointerdown', e=>{ press = {x:e.clientX, y:e.clientY, t:performance.now()}; state.drag = false; });
+stage.addEventListener('pointerup', e=>{
+  const wasDrag = state.drag;
+  state.drag = false; stage.classList.remove('is-drag');
+  if(!wasDrag && press){
+    const idx = state.hover >= 0 ? state.hover : clamp(Math.round(state.disp),0,N-1);
+    openCase(idx);
+  }
+  press = null;
+});
+let lastStep = 0;
+pinEl.addEventListener('wheel', e=>{
+  if(caseLayer.classList.contains('open') || indexLayer.classList.contains('open')){
+    if(!casePanel.contains(e.target) && !indexLayer.contains(e.target)) e.preventDefault();
+    return;
+  }
+  const idx = clamp(Math.round(state.disp),0,N-1);
+  if((e.deltaY > 0 && idx >= N-1) || (e.deltaY < 0 && idx <= 0)) return;
+  e.preventDefault();
+  const now = performance.now();
+  if(now - lastStep < 200 || Math.abs(e.deltaY) < 4) return;
+  lastStep = now;
+  goTo(idx + (e.deltaY > 0 ? 1 : -1));
+}, {passive:false});
+let touchBlock = null;
+pinEl.addEventListener('touchmove', e=>{
+  if(caseLayer.classList.contains('open') && !casePanel.contains(e.target)) e.preventDefault();
+}, {passive:false});
+stage.addEventListener('keydown', e=>{
+  const k = e.key;
+  if(k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'){ e.preventDefault(); goTo(clamp(Math.round(state.disp),0,N-1)+1); }
+  else if(k==='ArrowUp'||k==='ArrowLeft'||k==='PageUp'){ e.preventDefault(); goTo(clamp(Math.round(state.disp),0,N-1)-1); }
+  else if(k==='Home'){ e.preventDefault(); goTo(0); }
+  else if(k==='End'){ e.preventDefault(); goTo(N-1); }
+  else if(k==='Enter'||k===' '){ e.preventDefault(); openCase(clamp(Math.round(state.disp),0,N-1)); }
+});
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape'){ closeCase(); closeIndex(); closeContact(); }
+  if(caseLayer.classList.contains('open')){
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); openCase((state.openIndex+1)%N); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); openCase((state.openIndex+N-1)%N); }
+  }
+});
+/* scroll snapping */
+let snapTimer = 0, snapping = false;
+addEventListener('scroll', ()=>{
+  const r = vx.getBoundingClientRect();
+  const pinned = r.top <= 1 && r.bottom >= innerHeight - 1;
+  clearTimeout(snapTimer);
+  if(!pinned || caseLayer.classList.contains('open') || indexLayer.classList.contains('open') || snapping) return;
+  snapTimer = setTimeout(()=>{
+    const p = clamp(-vx.getBoundingClientRect().top/runway(),0,1)*(N-1);
+    if(p > (N-1) - .02) return;
+    const near = Math.round(state.disp);
+    if(Math.abs(state.disp - near) > .01){ snapping = true; goTo(near); setTimeout(()=>snapping=false, 700); }
+  }, 170);
+}, {passive:true});
+addEventListener('resize', ()=>{ resizeGL(); syncMeter(); });
+function syncMeter(){ $('#meter').classList.toggle('show', innerWidth <= 760); }
+new ResizeObserver(()=>resizeGL()).observe(stage);
+const io = new IntersectionObserver(entries=>{ visible = entries[0].isIntersecting && !document.hidden; }, {threshold:.02});
+io.observe(vx);
+
+/* ================= fallback (no WebGL) ================= */
+function fallbackRow(){
+  stage.style.cursor='default';
+  const row = document.createElement('div');
+  row.style.cssText = 'position:absolute;inset:auto 0 120px;display:flex;gap:16px;overflow-x:auto;padding:0 var(--gut);z-index:2;scroll-snap-type:x mandatory';
+  CAMPAIGNS.forEach((c,i)=>{
+    const b = document.createElement('button');
+    b.type='button';
+    b.style.cssText = 'flex:0 0 auto;width:min(60vw,420px);border-radius:16px;overflow:hidden;border:1px solid var(--line);scroll-snap-align:center;background:#111';
+    b.innerHTML = `<img src="${c.img}" alt="${c.brand} — ${c.title}" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover">`;
+    b.addEventListener('click', ()=>openCase(i));
+    row.append(b);
+  });
+  stage.append(row);
+}
+
+/* ================= boot ================= */
+window.__rw = {state, openCase, closeCase, goTo, CAMPAIGNS, cards, get camera(){return camera;}, get renderer(){return renderer;}};
+syncMeter();
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(()=>initGL()); } else { initGL(); }
+</script>
+</body>
+</html>
